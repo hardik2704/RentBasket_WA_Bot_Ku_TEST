@@ -1,0 +1,32 @@
+# Blueprint for the post-sales test service.
+# Dashboard path: New > Blueprint > this repository.
+# Secrets stay sync:false so Render asks for them and they are never committed.
+services:
+  - type: web
+    name: rentbasket-postsales-test
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT --access-logfile - --error-logfile -
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: PAY_STORE
+        value: memory
+      - key: PAY_SEND_ENABLED
+        value: "false"
+      - key: PAY_SESSION_REPLIES_ENABLED
+        value: "true"
+      - key: PAY_SUPPORT_PHONE
+        value: "+91 9958187021"
+      - key: PAY_VERIFY_TOKEN
+        sync: false
+      - key: PAY_APP_SECRET
+        sync: false
+      - key: PAY_PHONE_NUMBER_ID
+        sync: false
+      - key: PAY_ACCESS_TOKEN
+        sync: false
+      - key: PAY_API_SECRET
+        sync: false
