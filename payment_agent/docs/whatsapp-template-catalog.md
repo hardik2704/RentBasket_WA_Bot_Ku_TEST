@@ -6,7 +6,7 @@ File the nine templates in this file. Do not file the FixFirst ones again. `tech
 
 Create each one as **Utility**, language **English (IND)** (`en`), variable type **Name**. A variable is never the first or last thing in the body. The footer is fixed text. The pay link stays in the body as well as on the button.
 
-Rechecked for Manager. Names, category, language, and footers pass. Bodies 5 and 6 used to end on a date variable, which Manager rejects, and those two endings are now fixed. No body starts or ends on a variable. No two variables sit next to each other. The Pending Due image you already have is the sample for every image header. The Still Open artwork can replace it at send time later. The button sample `abc123XYZ` must be a real Razorpay suffix you can open, or Manager rejects the button.
+Rechecked for Manager. Names, category, language, and footers pass. The brand in every template is Rentbasket. `rent_refund_done` is the two-line body with `name`, `amount`, and `invoice_id` only. No body starts or ends on a variable. No two variables sit next to each other. The Pending Due image you already have is the sample for every image header. The Still Open artwork can replace it at send time later. The button sample `abc123XYZ` must be a real Razorpay suffix you can open, or Manager rejects the button.
 
 These templates belong to the WhatsApp Business Account, not to one phone. The number in use today and the customer-care number later share them when both numbers sit in the same account.
 
@@ -82,13 +82,13 @@ A customer joins this list when a due month has ended and `status` is still `ope
 | Language | English (IND) |
 | Variable type | Name |
 | Header | Image. Sample: the Pending Due artwork. |
-| Footer | `RentBasket Customer Care` |
+| Footer | `Rentbasket Customer Care` |
 | Buttons | 1. Visit website, dynamic URL. Text `Pay now`. URL `https://rzp.io/i/{{1}}`. Sample suffix `abc123XYZ`. |
 
 Body:
 
 ```
-Hey {{name}}, a RentBasket payment is coming up.
+Hey {{name}}, a Rentbasket payment is coming up.
 This is the reminder sent before the due date.
 Please pay it to avoid any late fees.
 
@@ -99,7 +99,7 @@ Due date : {{due_date}}
 Pay on the verified link to get an instant payment receipt.
 Payment link : {{pay_link}}
 
-This message is for invoice {{invoice_id}} on your RentBasket account.
+This message is for invoice {{invoice_id}} on your Rentbasket account.
 ```
 
 | Variable | Sample |
@@ -117,7 +117,7 @@ Same header, footer, button, and variables as `rent_due_upcoming`. Only the firs
 Body:
 
 ```
-Hey {{name}}, your RentBasket payment is due today.
+Hey {{name}}, your Rentbasket payment is due today.
 This is the reminder sent on the due date.
 Please pay it to avoid any late fees.
 
@@ -128,7 +128,7 @@ Due date : {{due_date}}
 Pay on the verified link to get an instant payment receipt.
 Payment link : {{pay_link}}
 
-This message is for invoice {{invoice_id}} on your RentBasket account.
+This message is for invoice {{invoice_id}} on your Rentbasket account.
 ```
 
 ## 3. rent_due_overdue
@@ -138,7 +138,7 @@ Same footer, button, and variables. Header sample is the Pending Due image for f
 Body:
 
 ```
-Hey {{name}}, your RentBasket payment is still open.
+Hey {{name}}, your Rentbasket payment is still open.
 This is the reminder sent the day after the due date.
 Please pay it to avoid any late fees.
 
@@ -149,7 +149,7 @@ Due date : {{due_date}}
 Pay on the verified link to get an instant payment receipt.
 Payment link : {{pay_link}}
 
-This message is for invoice {{invoice_id}} on your RentBasket account.
+This message is for invoice {{invoice_id}} on your Rentbasket account.
 ```
 
 ## 4. rent_payment_received
@@ -161,7 +161,7 @@ This message is for invoice {{invoice_id}} on your RentBasket account.
 | Language | English (IND) |
 | Variable type | Name |
 | Header | Leave empty |
-| Footer | `RentBasket Customer Care` |
+| Footer | `Rentbasket Customer Care` |
 | Buttons | None |
 
 Body:
@@ -169,7 +169,7 @@ Body:
 ```
 Hi {{name}}, we have received Rs {{amount}} for invoice {{invoice_id}}.
 The due date on that bill was {{due_date}}.
-Thank you. The receipt stays with your RentBasket account.
+Thank you. The receipt stays with your Rentbasket account.
 ```
 
 | Variable | Sample |
@@ -188,7 +188,7 @@ Thank you. The receipt stays with your RentBasket account.
 | Language | English (IND) |
 | Variable type | Name |
 | Header | Leave empty |
-| Footer | `RentBasket Customer Care` |
+| Footer | `Rentbasket Customer Care` |
 | Buttons | 1. Visit website, dynamic URL. Text `Pay now`. URL `https://rzp.io/i/{{1}}`. Sample suffix `abc123XYZ`. |
 
 Body:
@@ -218,7 +218,7 @@ Please use the button if the link is hard to open.
 | Language | English (IND) |
 | Variable type | Name |
 | Header | Leave empty |
-| Footer | `RentBasket Customer Care` |
+| Footer | `Rentbasket Customer Care` |
 | Buttons | None |
 
 Body:
@@ -226,8 +226,6 @@ Body:
 ```
 Hi {{name}}, a refund of Rs {{amount}} for invoice {{invoice_id}} has been processed.
 It can take a few working days to show on your account.
-The original due date was {{due_date}}.
-No further payment is due for that refund.
 ```
 
 | Variable | Sample |
@@ -235,7 +233,6 @@ No further payment is due for that refund.
 | `{{name}}` | Vijay |
 | `{{amount}}` | 11,000 |
 | `{{invoice_id}}` | RENT-1042 |
-| `{{due_date}}` | 01 Nov 2026 |
 
 ## 7. arrears_one_month
 
@@ -248,20 +245,20 @@ One previous month is still open. Header image is the Still Open artwork.
 | Language | English (IND) |
 | Variable type | Name |
 | Header | Image. Sample: the Pending Due image, until the Still Open file is hosted. |
-| Footer | `RentBasket Customer Care` |
+| Footer | `Rentbasket Customer Care` |
 | Buttons | 1. Visit website, dynamic URL. Text `Pay now`. URL `https://rzp.io/i/{{1}}`. Sample suffix `abc123XYZ`. |
 
 Body:
 
 ```
-Hey {{name}}, your RentBasket payment for {{due_month}} is still open.
+Hey {{name}}, your Rentbasket payment for {{due_month}} is still open.
 The amount overdue is Rs {{amount}}.
 It was due on {{due_date}}.
 
 Pay on the verified link to clear this month.
 Payment link : {{pay_link}}
 
-This message is for invoice {{invoice_id}} on your RentBasket account.
+This message is for invoice {{invoice_id}} on your Rentbasket account.
 ```
 
 | Variable | Sample |
@@ -284,13 +281,13 @@ Two or more previous months are still open. The amount is the sum. One pay link 
 | Language | English (IND) |
 | Variable type | Name |
 | Header | Image. Sample: the Pending Due image, until the Still Open file is hosted. |
-| Footer | `RentBasket Customer Care` |
+| Footer | `Rentbasket Customer Care` |
 | Buttons | 1. Visit website, dynamic URL. Text `Pay now`. URL `https://rzp.io/i/{{1}}`. Sample suffix `abc123XYZ`. |
 
 Body:
 
 ```
-Hey {{name}}, RentBasket payments from earlier months are still open.
+Hey {{name}}, Rentbasket payments from earlier months are still open.
 Months open : {{months_open}}
 Total overdue : Rs {{overdue_amount}}
 The oldest due date is {{oldest_due}}.
@@ -298,7 +295,7 @@ The oldest due date is {{oldest_due}}.
 Pay on the verified link to clear the overdue amount.
 Payment link : {{pay_link}}
 
-This total is on your RentBasket account.
+This total is on your Rentbasket account.
 ```
 
 | Variable | Sample |
@@ -320,13 +317,13 @@ The follow-up, seven days after template 7 or 8, and once more seven days after 
 | Language | English (IND) |
 | Variable type | Name |
 | Header | Image. Sample: the Pending Due image, until the Still Open file is hosted. |
-| Footer | `RentBasket Customer Care` |
+| Footer | `Rentbasket Customer Care` |
 | Buttons | 1. Visit website, dynamic URL. Text `Pay now`. URL `https://rzp.io/i/{{1}}`. Sample suffix `abc123XYZ`. |
 
 Body:
 
 ```
-Hey {{name}}, the overdue RentBasket amount is still open.
+Hey {{name}}, the overdue Rentbasket amount is still open.
 Total overdue : Rs {{overdue_amount}}
 Months open : {{months_open}}
 The oldest due date is {{oldest_due}}.
