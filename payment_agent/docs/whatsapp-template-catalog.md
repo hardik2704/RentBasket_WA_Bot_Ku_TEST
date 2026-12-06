@@ -1,59 +1,75 @@
-# WhatsApp template catalog
+# Templates to file
 
 Draft copy for WhatsApp Manager. A person reviews this file before any template is submitted, and again before `PAY_SEND_ENABLED` is turned on.
 
-Create every row below as **Utility**, language **English (IND)** (`en`), variable type **Name**. Named variables are lowercase words, as in the `technician_booked` screen. A variable is never the first or last thing in the body. The footer is fixed text. A link that must survive when the button is hidden also stays in the body.
+File the nine templates in this file. Do not file the FixFirst ones again. `technician_booked` is already created for the voice agent, and the visit, photo, and closure messages stay on that account. This list is only rent: a bill that is coming up, a bill due today, a bill one day late, and a customer who still owes an earlier month.
 
-These templates belong to the WhatsApp Business Account, not to one phone. The number in use today and the customer-care number later can share them when both numbers sit in the same account. A new account has to have the same templates created again.
+Create each one as **Utility**, language **English (IND)** (`en`), variable type **Name**. A variable is never the first or last thing in the body. The footer is fixed text. The pay link stays in the body as well as on the button.
 
-The eleven short templates already in `template_definitions.py` stay as they are until this catalog is the one you submit.
+These templates belong to the WhatsApp Business Account, not to one phone. The number in use today and the customer-care number later share them when both numbers sit in the same account.
+
+## Already filed, skip
+
+| Template | Where it lives |
+|---|---|
+| `technician_booked` | FixFirst voice agent. Already in Manager. |
+| Visit booked, photo request, issue closed | FixFirst voice agent. Do not add `complaint_logged`, `visit_time_fixed`, or `issue_closed` here. |
+
+If a FixFirst template is missing for one of those steps, add it on the FixFirst account, not in this filing list.
 
 ## What the master database must return
 
-One call, one open bill. If the customer has two open bills, return two records and send one template per bill. Do not add the amounts together.
+One call per customer. The call says which list they are on.
 
-`care_number` is not in the customer record. It is always `+91 9958187021`.
+`care_number` is not in this call. Product problems stay with FixFirst.
 
 | Field | Sample | Used for |
 |---|---|---|
 | `customer_id` | `C-1042` | Stored on our side. Not printed. |
 | `profile_name` | `Vijay` | `{{name}}` |
-| `mobile` | `9198…` | Who the message is sent to. Not printed. |
-| `invoice_id` | `RENT-1042` | `{{invoice_id}}` |
-| `amount_display` | `11,000` | `{{amount}}`. Already formatted rupees, no `Rs` prefix, no newline. |
+| `mobile` | `9198…` | Who receives it. Not printed. |
+| `list` | `current` or `defaulter` | Which ladder below. Not printed. |
+| `open_months` | `1` or `3` | Picks `arrears_one_month` or `arrears_several_months`. Not printed. |
+| `invoice_id` | `RENT-1042` | `{{invoice_id}}` on a single month. |
+| `due_month` | `Nov 2026` | `{{due_month}}` |
+| `months_open` | `Sep 2026, Oct 2026` | `{{months_open}}` when more than one month is unpaid. |
+| `amount_display` | `11,000` | `{{amount}}` for one month. Formatted rupees, no `Rs`, no newline. |
+| `overdue_amount` | `33,000` | `{{overdue_amount}}`. Sum of every still-open previous month. |
 | `due_date_display` | `01 Nov 2026` | `{{due_date}}` |
-| `status` | `open` | Chooses the template. Not printed. |
-| `pay_link` | `https://rzp.io/i/abc123XYZ` | `{{pay_link}}` in the body. The full URL. |
-| `pay_suffix` | `abc123XYZ` | Button `{{1}}` only. The part after `https://rzp.io/i/`. |
-| `product` | `fridge` | `{{product}}` on service templates. |
-| `ticket_id` | `FF-1009` | `{{ticket_id}}` |
-| `photo_link` | `https://fixfirst-zgo0.onrender.com/u/ahRyryuuSg3GOyBB` | `{{photo_link}}` in the body. |
-| `photo_suffix` | `ahRyryuuSg3GOyBB` | Service button `{{1}}`. |
-| `header_image_url` | HTTPS JPEG or PNG on your server | Header image at send time. One Pending Due file, one Still Open file. |
+| `oldest_due` | `01 Sep 2026` | `{{oldest_due}}` |
+| `status` | `open` | Stop sending once this is `paid`. |
+| `pay_link` | `https://rzp.io/i/abc123XYZ` | `{{pay_link}}`. Full URL for the amount in that message. |
+| `pay_suffix` | `abc123XYZ` | Button `{{1}}` only, the part after `https://rzp.io/i/`. |
+| `header_image_url` | HTTPS JPEG or PNG | Pending Due artwork, or Still Open artwork. |
 
-The header image is the “image of delay” from the server. It is the same artwork for every customer in that step, not a picture generated per person. Upload that file once as the sample, and pass its URL again each time the template is sent.
+One open month uses that month’s own pay link. Several open months use one pay link for the summed `overdue_amount`. Do not send one reminder per old month on the same day.
 
-## How a bill moves
+The header image is the same artwork for every customer in that step. Upload it once as the sample, and pass its URL again each time the template is sent.
 
-Sends that the customer did not just ask for go out only between 09:00 and 20:00 IST.
+## How a current bill moves
 
-1. Billing creates the invoice in the master database. That is the only moment a bill starts.
-2. Three days before the due date, at the reminder hour, send `rent_due_upcoming`.
-3. On the due date, send `rent_due_today`.
-4. One day after the due date, if `status` is still `open`, send `rent_due_overdue`.
-5. The customer pays on the link. The gateway, not the chat, sets `status` to `paid`. Then send `rent_payment_received`.
-6. The gateway says the attempt failed. Send `rent_payment_failed`. The bill stays open.
-7. A refund is recorded. Send `rent_refund_done`.
+Sends the customer did not just ask for go out only between 09:00 and 20:00 IST.
 
-Do not also send the Meta **Review and Pay** card (`order_details`) on the same morning as `rent_due_today`. Pick one pay action for that day. The image reminder is the one that matches the RentOk layout. The Review and Pay card stays available for the day you want the payment inside WhatsApp instead of a link.
+1. Billing creates the invoice.
+2. Three days before the due date: `rent_due_upcoming`.
+3. On the due date: `rent_due_today`.
+4. One day after the due date, if it is still open: `rent_due_overdue`.
+5. The gateway marks it paid: `rent_payment_received`.
+6. The attempt fails: `rent_payment_failed`. The bill stays open.
+7. A refund is recorded: `rent_refund_done`.
 
-## How a product problem moves
+Do not also send the in-WhatsApp Review and Pay card on the same morning as `rent_due_today`.
 
-1. The customer describes the problem in chat. A one-word “complaint” asks for the detail and stores nothing.
-2. The master database opens a ticket and returns `ticket_id`, `product`, and `photo_link`. Send `complaint_logged`.
-3. A technician is assigned. Send `technician_booked`.
-4. The visit time is fixed. Send `visit_time_fixed`.
-5. The visit is done. Send `issue_closed`.
+## How a previous-month defaulter moves
+
+A customer joins this list when a due month has ended and `status` is still `open`. From then on they are not sent `rent_due_overdue` again.
+
+1. On the first send window of the new month, one previous month open: `arrears_one_month`.
+2. Same day, two or more previous months open: `arrears_several_months` instead. Not both.
+3. Seven days later, if the overdue amount is still open: `arrears_still_open`.
+4. Seven days after that, if it is still open: `arrears_still_open` once more, then stop. A person takes it from there.
+
+`arrears_still_open` is filed once and sent twice. That does not need a tenth template.
 
 ## 1. rent_due_upcoming
 
@@ -93,7 +109,7 @@ This message is for invoice {{invoice_id}} on your RentBasket account.
 
 ## 2. rent_due_today
 
-Same header, footer, button, and variables as `rent_due_upcoming`. Only the first sentence changes, so the due-date message is its own template.
+Same header, footer, button, and variables as `rent_due_upcoming`. Only the first sentence changes.
 
 Body:
 
@@ -113,7 +129,7 @@ This message is for invoice {{invoice_id}} on your RentBasket account.
 
 ## 3. rent_due_overdue
 
-Same footer, button, and variables. Header image is the Still Open artwork, not the Pending Due file.
+Same footer, button, and variables. Header image is the Still Open artwork. This is only the day after the due date, before the bill becomes a previous-month defaulter.
 
 Body:
 
@@ -214,132 +230,128 @@ The original due date was {{due_date}}.
 | `{{invoice_id}}` | RENT-1042 |
 | `{{due_date}}` | 01 Nov 2026 |
 
-## 7. complaint_logged
+## 7. arrears_one_month
+
+One previous month is still open. Header image is the Still Open artwork.
 
 | Field | Value |
 |---|---|
-| Template name | `complaint_logged` |
+| Template name | `arrears_one_month` |
 | Category | Utility |
 | Language | English (IND) |
 | Variable type | Name |
-| Header | Leave empty |
+| Header | Image. Sample: the Still Open artwork. |
 | Footer | `RentBasket Customer Care` |
-| Buttons | 1. Visit website, dynamic URL. Text `Upload photo / details`. URL `https://fixfirst-zgo0.onrender.com/u/{{1}}`. Sample suffix `ahRyryuuSg3GOyBB`. |
+| Buttons | 1. Visit website, dynamic URL. Text `Pay now`. URL `https://rzp.io/i/{{1}}`. Sample suffix `abc123XYZ`. |
 
 Body:
 
 ```
-Hi {{name}}, we have logged a problem for your {{product}}.
-Your ticket is {{ticket_id}}.
-Our team will call you from {{care_number}}.
-A photo of the problem helps the technician come prepared:
-{{photo_link}}
-We will update you on this chat.
+Hey {{name}}, your RentBasket payment for {{due_month}} is still open.
+The amount overdue is Rs {{amount}}.
+It was due on {{due_date}}.
+
+Pay on the verified link to clear this month.
+Payment link : {{pay_link}}
+
+This message is for invoice {{invoice_id}} on your RentBasket account.
 ```
 
 | Variable | Sample |
 |---|---|
-| `{{name}}` | Hardik |
-| `{{product}}` | fridge |
-| `{{ticket_id}}` | FF-1009 |
-| `{{care_number}}` | +91 9958187021 |
-| `{{photo_link}}` | https://fixfirst-zgo0.onrender.com/u/ahRyryuuSg3GOyBB |
+| `{{name}}` | Vijay |
+| `{{due_month}}` | Nov 2026 |
+| `{{amount}}` | 11,000 |
+| `{{due_date}}` | 01 Nov 2026 |
+| `{{pay_link}}` | https://rzp.io/i/abc123XYZ |
+| `{{invoice_id}}` | RENT-1042 |
 
-## 8. technician_booked
+## 8. arrears_several_months
 
-| Field | Value |
-|---|---|
-| Template name | `technician_booked` |
-| Category | Utility |
-| Language | English (IND) |
-| Variable type | Name |
-| Media sample | None |
-| Header | Leave empty |
-| Footer | `RentBasket Customer Care` |
-| Buttons | 1. Visit website, dynamic URL. Text `Upload photo / details`. URL `https://fixfirst-zgo0.onrender.com/u/{{1}}`. Sample suffix `ahRyryuuSg3GOyBB`. |
-
-Body, matching the screen you already passed:
-
-```
-Hi {{name}}, Welcome to Rentbasket!
-A technician is booked for your {{product}} (ticket {{ticket_id}}).
-Our service team will call you to fix a visit time from this number : "{{care_number}}".
-
-A photo of the problem or the display helps the technician come prepared:
-{{photo_link}}
-
-We're here to ensure a smooth and worry-free experience. Let us know if you need help!
-```
-
-| Variable | Sample |
-|---|---|
-| `{{name}}` | Hardik |
-| `{{product}}` | fridge |
-| `{{ticket_id}}` | FF-1009 |
-| `{{care_number}}` | +91 9958187021 |
-| `{{photo_link}}` | https://fixfirst-zgo0.onrender.com/u/ahRyryuuSg3GOyBB |
-
-The body keeps `{{photo_link}}`. The button opens the same page. Keep both: the body link works where the button does not show.
-
-## 9. visit_time_fixed
+Two or more previous months are still open. The amount is the sum. One pay link covers that sum.
 
 | Field | Value |
 |---|---|
-| Template name | `visit_time_fixed` |
+| Template name | `arrears_several_months` |
 | Category | Utility |
 | Language | English (IND) |
 | Variable type | Name |
-| Header | Leave empty |
+| Header | Image. Sample: the Still Open artwork. |
 | Footer | `RentBasket Customer Care` |
-| Buttons | 1. Visit website, dynamic URL. Text `Upload photo / details`. URL `https://fixfirst-zgo0.onrender.com/u/{{1}}`. Sample suffix `ahRyryuuSg3GOyBB`. |
+| Buttons | 1. Visit website, dynamic URL. Text `Pay now`. URL `https://rzp.io/i/{{1}}`. Sample suffix `abc123XYZ`. |
 
 Body:
 
 ```
-Hi {{name}}, the visit for your {{product}} is fixed.
-Ticket {{ticket_id}}. The team will call from {{care_number}} if the time has to move.
-A photo can still be added here:
-{{photo_link}}
-Keep this chat open for the next update.
+Hey {{name}}, RentBasket payments from earlier months are still open.
+Months open : {{months_open}}
+Total overdue : Rs {{overdue_amount}}
+The oldest due date is {{oldest_due}}.
+
+Pay on the verified link to clear the overdue amount.
+Payment link : {{pay_link}}
+
+This total is on your RentBasket account.
 ```
 
 | Variable | Sample |
 |---|---|
-| `{{name}}` | Hardik |
-| `{{product}}` | fridge |
-| `{{ticket_id}}` | FF-1009 |
-| `{{care_number}}` | +91 9958187021 |
-| `{{photo_link}}` | https://fixfirst-zgo0.onrender.com/u/ahRyryuuSg3GOyBB |
+| `{{name}}` | Vijay |
+| `{{months_open}}` | Sep 2026, Oct 2026 |
+| `{{overdue_amount}}` | 22,000 |
+| `{{oldest_due}}` | 01 Sep 2026 |
+| `{{pay_link}}` | https://rzp.io/i/abc123XYZ |
 
-## 10. issue_closed
+## 9. arrears_still_open
+
+The follow-up, seven days after template 7 or 8, and once more seven days after that.
 
 | Field | Value |
 |---|---|
-| Template name | `issue_closed` |
+| Template name | `arrears_still_open` |
 | Category | Utility |
 | Language | English (IND) |
 | Variable type | Name |
-| Header | Leave empty |
+| Header | Image. Sample: the Still Open artwork. |
 | Footer | `RentBasket Customer Care` |
-| Buttons | None |
+| Buttons | 1. Visit website, dynamic URL. Text `Pay now`. URL `https://rzp.io/i/{{1}}`. Sample suffix `abc123XYZ`. |
 
 Body:
 
 ```
-Hi {{name}}, the visit for your {{product}} is complete.
-Ticket {{ticket_id}} is closed.
-If it is still not right, reply on this chat and the team will reopen it.
+Hey {{name}}, the overdue RentBasket amount is still open.
+Total overdue : Rs {{overdue_amount}}
+Months open : {{months_open}}
+The oldest due date is {{oldest_due}}.
+
+Please pay on the verified link.
+Payment link : {{pay_link}}
+
+Reply on this chat if a payment was already made.
 ```
 
 | Variable | Sample |
 |---|---|
-| `{{name}}` | Hardik |
-| `{{product}}` | fridge |
-| `{{ticket_id}}` | FF-1009 |
+| `{{name}}` | Vijay |
+| `{{overdue_amount}}` | 22,000 |
+| `{{months_open}}` | Sep 2026, Oct 2026 |
+| `{{oldest_due}}` | 01 Sep 2026 |
+| `{{pay_link}}` | https://rzp.io/i/abc123XYZ |
 
-## Before you press Submit in Manager
+For a single overdue month, `{{months_open}}` is that one month, such as `Nov 2026`, and `{{overdue_amount}}` equals that month’s amount.
 
-- Amounts are the display string from the master database, such as `11,000`. The template itself writes `Rs`.
-- `pay_link` and `photo_link` are one line each. A newline inside a variable is rejected.
-- The Pay now button prefix is `https://rzp.io/i/`. If the real pay page uses another domain, change that prefix on all three due templates and on `rent_payment_failed` before submitting. One template can have only one prefix.
-- The photo button prefix is `https://fixfirst-zgo0.onrender.com/u/`. The sample suffix is only `ahRyryuuSg3GOyBB`.
+## Before you press Submit
+
+File these nine names and no others:
+
+1. `rent_due_upcoming`
+2. `rent_due_today`
+3. `rent_due_overdue`
+4. `rent_payment_received`
+5. `rent_payment_failed`
+6. `rent_refund_done`
+7. `arrears_one_month`
+8. `arrears_several_months`
+9. `arrears_still_open`
+
+The Pay now prefix is `https://rzp.io/i/`. If the real pay page uses another domain, change that prefix on every template that has the button before submitting. One template can have only one prefix. Each variable value is a single line.

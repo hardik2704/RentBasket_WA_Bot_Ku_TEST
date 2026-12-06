@@ -1,6 +1,6 @@
 # Draft template copy
 
-The Manager-ready set, with the master-database fields and the bill and service workflows, is `payment_agent/docs/whatsapp-template-catalog.md`. A person reviews that file before those templates are submitted.
+The nine templates to file, including previous-month defaulters, are `payment_agent/docs/whatsapp-template-catalog.md`. FixFirst templates such as `technician_booked` are already created and are not in that list. A person reviews that file before those templates are submitted.
 
 A person reviews this file before `submit_templates --submit` and before `PAY_SEND_ENABLED=true`.
 
