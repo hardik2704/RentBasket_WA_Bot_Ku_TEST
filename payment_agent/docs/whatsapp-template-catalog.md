@@ -6,6 +6,8 @@ File the nine templates in this file. Do not file the FixFirst ones again. `tech
 
 Create each one as **Utility**, language **English (IND)** (`en`), variable type **Name**. A variable is never the first or last thing in the body. The footer is fixed text. The pay link stays in the body as well as on the button.
 
+Rechecked for Manager. Names, category, language, and footers pass. Bodies 5 and 6 used to end on a date variable, which Manager rejects, and those two endings are now fixed. No body starts or ends on a variable. No two variables sit next to each other. The Pending Due image you already have is the sample for every image header. The Still Open artwork can replace it at send time later. The button sample `abc123XYZ` must be a real Razorpay suffix you can open, or Manager rejects the button.
+
 These templates belong to the WhatsApp Business Account, not to one phone. The number in use today and the customer-care number later share them when both numbers sit in the same account.
 
 ## Already filed, skip
@@ -34,7 +36,7 @@ One call per customer. The call says which list they are on.
 | `due_month` | `Nov 2026` | `{{due_month}}` |
 | `months_open` | `Sep 2026, Oct 2026` | `{{months_open}}` when more than one month is unpaid. |
 | `amount_display` | `11,000` | `{{amount}}` for one month. Formatted rupees, no `Rs`, no newline. |
-| `overdue_amount` | `33,000` | `{{overdue_amount}}`. Sum of every still-open previous month. |
+| `overdue_amount` | `22,000` | `{{overdue_amount}}`. Sum of every still-open previous month. Two months at 11,000 is 22,000. |
 | `due_date_display` | `01 Nov 2026` | `{{due_date}}` |
 | `oldest_due` | `01 Sep 2026` | `{{oldest_due}}` |
 | `status` | `open` | Stop sending once this is `paid`. |
@@ -44,7 +46,7 @@ One call per customer. The call says which list they are on.
 
 One open month uses that month’s own pay link. Several open months use one pay link for the summed `overdue_amount`. Do not send one reminder per old month on the same day.
 
-The header image is the same artwork for every customer in that step. Upload it once as the sample, and pass its URL again each time the template is sent.
+The header image is the same artwork for every customer in that step. For filing, upload the Pending Due image on templates 1, 3, 7, 8, and 9. At send time, templates 3, 7, 8, and 9 can pass the Still Open image instead, once that file is on HTTPS.
 
 ## How a current bill moves
 
@@ -87,6 +89,7 @@ Body:
 
 ```
 Hey {{name}}, a RentBasket payment is coming up.
+This is the reminder sent before the due date.
 Please pay it to avoid any late fees.
 
 Your due details are
@@ -115,6 +118,7 @@ Body:
 
 ```
 Hey {{name}}, your RentBasket payment is due today.
+This is the reminder sent on the due date.
 Please pay it to avoid any late fees.
 
 Your due details are
@@ -129,12 +133,13 @@ This message is for invoice {{invoice_id}} on your RentBasket account.
 
 ## 3. rent_due_overdue
 
-Same footer, button, and variables. Header image is the Still Open artwork. This is only the day after the due date, before the bill becomes a previous-month defaulter.
+Same footer, button, and variables. Header sample is the Pending Due image for filing. This is only the day after the due date, before the bill becomes a previous-month defaulter.
 
 Body:
 
 ```
 Hey {{name}}, your RentBasket payment is still open.
+This is the reminder sent the day after the due date.
 Please pay it to avoid any late fees.
 
 Your due details are
@@ -193,6 +198,7 @@ Hi {{name}}, the payment for invoice {{invoice_id}} of Rs {{amount}} did not go 
 You can try the verified link again.
 Payment link : {{pay_link}}
 The due date on that bill is still {{due_date}}.
+Please use the button if the link is hard to open.
 ```
 
 | Variable | Sample |
@@ -221,6 +227,7 @@ Body:
 Hi {{name}}, a refund of Rs {{amount}} for invoice {{invoice_id}} has been processed.
 It can take a few working days to show on your account.
 The original due date was {{due_date}}.
+No further payment is due for that refund.
 ```
 
 | Variable | Sample |
@@ -240,7 +247,7 @@ One previous month is still open. Header image is the Still Open artwork.
 | Category | Utility |
 | Language | English (IND) |
 | Variable type | Name |
-| Header | Image. Sample: the Still Open artwork. |
+| Header | Image. Sample: the Pending Due image, until the Still Open file is hosted. |
 | Footer | `RentBasket Customer Care` |
 | Buttons | 1. Visit website, dynamic URL. Text `Pay now`. URL `https://rzp.io/i/{{1}}`. Sample suffix `abc123XYZ`. |
 
@@ -276,7 +283,7 @@ Two or more previous months are still open. The amount is the sum. One pay link 
 | Category | Utility |
 | Language | English (IND) |
 | Variable type | Name |
-| Header | Image. Sample: the Still Open artwork. |
+| Header | Image. Sample: the Pending Due image, until the Still Open file is hosted. |
 | Footer | `RentBasket Customer Care` |
 | Buttons | 1. Visit website, dynamic URL. Text `Pay now`. URL `https://rzp.io/i/{{1}}`. Sample suffix `abc123XYZ`. |
 
@@ -312,7 +319,7 @@ The follow-up, seven days after template 7 or 8, and once more seven days after 
 | Category | Utility |
 | Language | English (IND) |
 | Variable type | Name |
-| Header | Image. Sample: the Still Open artwork. |
+| Header | Image. Sample: the Pending Due image, until the Still Open file is hosted. |
 | Footer | `RentBasket Customer Care` |
 | Buttons | 1. Visit website, dynamic URL. Text `Pay now`. URL `https://rzp.io/i/{{1}}`. Sample suffix `abc123XYZ`. |
 
