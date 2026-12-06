@@ -1,5 +1,7 @@
 # Draft template copy
 
+The Manager-ready set, with the master-database fields and the bill and service workflows, is `payment_agent/docs/whatsapp-template-catalog.md`. A person reviews that file before those templates are submitted.
+
 A person reviews this file before `submit_templates --submit` and before `PAY_SEND_ENABLED=true`.
 
 All eleven are Utility. Bodies are in `payment_agent/template_definitions.py`. Parameters never contain a newline.
