@@ -76,6 +76,16 @@ if grep -nE "float\\(" payment_agent/money.py payment_agent/service.py payment_a
     "Reject non-integers in money.require_paise. Convert gateway rupees with Decimal in gateways.py."
 fi
 
+echo "→ payments bot: master-database plan is the next contract"
+for need in "POST /outbound" "whatsapp/customers" "whatsapp/events" "customer_claims_paid" "quiet_hours" "rent_refund_done"; do
+  if ! grep -q "$need" payment_agent/docs/master-api.md; then
+    fail \
+      "master-api.md is missing $need" \
+      "The Render bot must take bills from the master database and post results back. A local memory or Firestore row is not the bill." \
+      "Keep the contract in payment_agent/docs/master-api.md. Do not start a second plan in the code."
+  fi
+done
+
 echo "→ payments bot: rows are not deleted"
 if grep -RInE "\\.delete\\(" payment_agent --include="*.py" | grep -v "payment_agent/tests/"; then
   fail \
