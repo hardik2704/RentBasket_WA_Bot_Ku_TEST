@@ -77,7 +77,7 @@ if grep -nE "float\\(" payment_agent/money.py payment_agent/service.py payment_a
 fi
 
 echo "→ payments bot: master-database plan is the next contract"
-for need in "POST /outbound" "whatsapp/customers" "whatsapp/events" "customer_claims_paid" "quiet_hours" "rent_refund_done"; do
+for need in "POST /outbound" "pending-payments" "defaulters-list" "whatsapp/events" "customer_claims_paid" "quiet_hours" "rent_refund_done"; do
   if ! grep -q "$need" payment_agent/docs/master-api.md; then
     fail \
       "master-api.md is missing $need" \

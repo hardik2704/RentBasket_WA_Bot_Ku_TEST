@@ -16,23 +16,22 @@ Amounts in templates are display strings (`11,000`). The master does the sum. Th
 
 Unsolicited templates still go out only between 09:00 and 20:00 IST. If a send is requested at night, the bot returns `sent: false` and `reason: quiet_hours`. It does not keep the request for morning. The master calls again in the window.
 
-## Two calls
+## The two lists that exist today
 
-Master base URL is `PAY_MASTER_API_URL`. The key is `PAY_MASTER_API_KEY`, sent as `Authorization-Key`, the same header style as the catalogue.
+These are the reads. The key is Render env `PRODUCTION_API_KEY`, sent as `X-WhatsApp-Bot-Key`. It is read in `payment_agent/config.py` and called from `payment_agent/acapi_lists.py`. A missing or wrong key returns HTTP 401 `{"status": false, "message": "Unauthorised bot request."}`. The host allows 120 of these calls per window. Nothing from either list is written into memory or Firestore.
 
-**Master pushes a send** to the bot:
+| List | URL | Templates it feeds |
+|---|---|---|
+| Pending payments | `GET https://acapi.rentbasket.com/pending-payments?limit=100` | `rent_due_upcoming`, `rent_due_today`, `rent_due_overdue` |
+| Defaulters | `GET https://acapi.rentbasket.com/defaulters-list?limit=100` | `arrears_one_month`, `arrears_several_months`, `arrears_still_open` |
 
-`POST /outbound` on the bot
+`GET /master/schema` on the bot reports the field names and the row count only. It does not return a name, a phone, or an amount. That route is how the column list is confirmed after Render deploys commit `83e580b` or later. The column-to-template mapping is not guessed before that list is seen.
 
-**Bot reads the customer** when a WhatsApp message arrives:
+These two URLs do not accept a payment, a complaint, or an opt-out. A customer reply still has to be posted somewhere else. Until that write URL exists, the bot can read who to remind and cannot tell the master that someone said they already paid.
 
-`GET {PAY_MASTER_API_URL}/whatsapp/customers?phone=9198…`
-
-**Bot writes an outcome** after a reply or a failed send:
+**Bot writes an outcome** after a reply or a failed send, once a write URL exists:
 
 `POST {PAY_MASTER_API_URL}/whatsapp/events`
-
-The bot does not poll a due list. The master already has the defaulter list and the due dates, so the master decides who is due and calls `POST /outbound`.
 
 ## Fields the master must be able to return
 
