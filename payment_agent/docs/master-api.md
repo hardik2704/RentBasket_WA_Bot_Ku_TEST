@@ -25,7 +25,13 @@ These are the reads. The key is Render env `PRODUCTION_API_KEY`, sent as `X-What
 | Pending payments | `GET https://acapi.rentbasket.com/pending-payments?limit=100` | `rent_due_upcoming`, `rent_due_today`, `rent_due_overdue` |
 | Defaulters | `GET https://acapi.rentbasket.com/defaulters-list?limit=100` | `arrears_one_month`, `arrears_several_months`, `arrears_still_open` |
 
-`GET /master/schema` on the bot reports the field names and the row count only. It does not return a name, a phone, or an amount. That route is how the column list is confirmed after Render deploys commit `83e580b` or later. The column-to-template mapping is not guessed before that list is seen.
+`GET /master/schema` on the bot reports the field names and the row count only. A confirmed call on 8 Dec 2026 returned HTTP 200 for both lists. Each body is `{ "status": true, "data": { ... } }`.
+
+Pending rows are `data.pending_payment_list[]`: `name`, `mobile`, `deal_id`, `amount`, `due_date`, `due_month`, `pay_link`, `pay_suffix`, and `invoice` (`id`, `number`, `amount`, `due_date`, `invoice_date`, `invoice_link`). One `data.header_image` covers the whole list.
+
+Defaulter rows are `data.defaulter_list[]` with those same fields plus `months_open` (a count), `overdue_total`, and `oldest_due_date`. There is no comma-separated month list. `{{months_open}}` has to be built from `due_month`, `oldest_due_date`, and that count.
+
+`amount`, `invoice.amount`, and `overdue_total` are integers. The templates print a formatted string such as `11,000`.
 
 These two URLs do not accept a payment, a complaint, or an opt-out. A customer reply still has to be posted somewhere else. Until that write URL exists, the bot can read who to remind and cannot tell the master that someone said they already paid.
 

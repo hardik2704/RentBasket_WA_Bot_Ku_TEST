@@ -50,7 +50,10 @@ def _rows(body) -> list:
         return [row for row in body if isinstance(row, dict)]
     if not isinstance(body, dict):
         return []
-    for key in ("data", "rows", "result", "records", "items", "list", "defaulters", "pending_payments", "payments"):
+    for key in (
+        "data", "rows", "result", "records", "items", "list",
+        "defaulters", "defaulter_list", "pending_payments", "pending_payment_list", "payments",
+    ):
         value = body.get(key)
         if isinstance(value, list):
             return [row for row in value if isinstance(row, dict)]
