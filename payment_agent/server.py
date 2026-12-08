@@ -24,6 +24,7 @@ from datetime import datetime
 from flask import Flask, jsonify, request
 
 from payment_agent import config
+from payment_agent.acapi_lists import fetch_lists, summarize
 from payment_agent.agent.runtime import run_turn
 from payment_agent.gateways import (
     GatewayError,
@@ -58,6 +59,15 @@ def create_app(store=None) -> Flask:
             "send_enabled": settings.send_enabled,
             "session_enabled": settings.session_enabled,
         })
+
+    @app.get("/master/schema")
+    def master_schema():
+        """Field names from the master lists. Values are not returned."""
+        settings = config.load_settings()
+        summary = summarize(fetch_lists(settings, limit=100))
+        summary["bot_key"] = bool(settings.whatsapp_bot_key)
+        code = 200 if summary["ok"] or summary["reason"] == "bot_key_unset" else 502
+        return jsonify(summary), code
 
     @app.get("/webhook")
     def verify():

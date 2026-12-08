@@ -102,6 +102,11 @@ PAY_OPENAI_API_KEY = os.getenv("PAY_OPENAI_API_KEY", "")
 PAY_AGENT_MODEL = os.getenv("PAY_AGENT_MODEL", "gpt-4o")
 PAY_OPENAI_BASE = os.getenv("PAY_OPENAI_BASE", "https://api.openai.com/v1").rstrip("/")
 
+# Rentbasket master lists. The value is the Render env PRODUCTION_API_KEY.
+# Sent only as X-WhatsApp-Bot-Key. Never log it.
+PAY_ACAPI_BASE = os.getenv("PAY_ACAPI_BASE", "https://acapi.rentbasket.com").rstrip("/")
+PAY_WHATSAPP_BOT_KEY = os.getenv("PRODUCTION_API_KEY", "").strip() or os.getenv("PAY_WHATSAPP_BOT_KEY", "").strip()
+
 
 def template_names() -> dict[str, str]:
     """Approved Meta template name for each logical key. Empty skips the send."""
@@ -153,4 +158,6 @@ def load_settings() -> SimpleNamespace:
         openai_model=PAY_AGENT_MODEL,
         openai_base=PAY_OPENAI_BASE,
         waba_id=PAY_WABA_ID,
+        acapi_base=PAY_ACAPI_BASE,
+        whatsapp_bot_key=PAY_WHATSAPP_BOT_KEY,
     )
