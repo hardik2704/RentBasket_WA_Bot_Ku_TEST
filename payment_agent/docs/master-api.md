@@ -16,6 +16,8 @@ Amounts in templates are display strings (`11,000`). The master does the sum. Th
 
 Unsolicited templates still go out only between 09:00 and 20:00 IST. If a send is requested at night, the bot returns `sent: false` and `reason: quiet_hours`. It does not keep the request for morning. The master calls again in the window.
 
+Sending the nine templates straight from these lists, without the bot, is `payment_agent/docs/direct-template-sends.md`.
+
 ## The two lists that exist today
 
 These are the reads. The key is Render env `PRODUCTION_API_KEY`, sent as `X-WhatsApp-Bot-Key`. It is read in `payment_agent/config.py` and called from `payment_agent/acapi_lists.py`. A missing or wrong key returns HTTP 401 `{"status": false, "message": "Unauthorised bot request."}`. The host allows 120 of these calls per window. Nothing from either list is written into memory or Firestore.

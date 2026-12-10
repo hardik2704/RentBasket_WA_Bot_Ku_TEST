@@ -4,7 +4,7 @@ Draft copy for WhatsApp Manager. A person reviews this file before any template 
 
 File the nine templates in this file. Do not file the FixFirst ones again. `technician_booked` is already created for the voice agent, and the visit, photo, and closure messages stay on that account. This list is only rent: a bill that is coming up, a bill due today, a bill one day late, and a customer who still owes an earlier month.
 
-Create each one as **Utility**, language **English (IND)** (`en`), variable type **Name**. A variable is never the first or last thing in the body. The footer is fixed text. The pay link stays in the body as well as on the button.
+Create each one as **Utility**, language **English (IND)** (`en_IN`), variable type **Name**. A variable is never the first or last thing in the body. The footer is fixed text. The pay link stays in the body as well as on the button.
 
 Rechecked for Manager. Names, category, language, and footers pass. The brand in every template is Rentbasket. `rent_refund_done` is the two-line body with `name`, `amount`, and `invoice_id` only. No body starts or ends on a variable. No two variables sit next to each other. The Pending Due image you already have is the sample for every image header. The Still Open artwork can replace it at send time later. The button sample `abc123XYZ` must be a real Razorpay suffix you can open, or Manager rejects the button.
 
